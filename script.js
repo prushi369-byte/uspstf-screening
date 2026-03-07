@@ -15,20 +15,21 @@
 // cigarettes‑per‑day and years‑smoked inputs. For former smokers we also
 // display the years‑since‑quitting field. Pack‑years will be computed
 // dynamically from these inputs.
+function toggleHidden(element, shouldHide) {
+  if (!element) return;
+  element.hidden = shouldHide;
+}
+
 document.getElementById('smoking-status').addEventListener('change', function () {
   const status = this.value;
   const cigsGroup = document.getElementById('cigs-group');
   const yearsGroup = document.getElementById('years-smoked-group');
   const quitGroup = document.getElementById('quit-years-group');
-  if (status === 'current' || status === 'former') {
-    cigsGroup.style.display = 'block';
-    yearsGroup.style.display = 'block';
-    quitGroup.style.display = status === 'former' ? 'block' : 'none';
-  } else {
-    cigsGroup.style.display = 'none';
-    yearsGroup.style.display = 'none';
-    quitGroup.style.display = 'none';
-  }
+  const showSmokingDetails = status === 'current' || status === 'former';
+
+  toggleHidden(cigsGroup, !showSmokingDetails);
+  toggleHidden(yearsGroup, !showSmokingDetails);
+  toggleHidden(quitGroup, status !== 'former');
 });
 
 // Form submission handler
@@ -47,14 +48,20 @@ const relativeAgeGroup = document.getElementById('relative-age-group');
 if (crcCheckbox) {
   crcCheckbox.addEventListener('change', function () {
     if (this.checked) {
-      relativeAgeGroup.style.display = 'block';
+      toggleHidden(relativeAgeGroup, false);
     } else {
-      relativeAgeGroup.style.display = 'none';
+      toggleHidden(relativeAgeGroup, true);
       // clear any previously entered value
       const relInput = document.getElementById('relative-age');
       if (relInput) relInput.value = '';
     }
   });
+}
+
+// Initialize dynamic fields based on default values on first load.
+document.getElementById('smoking-status').dispatchEvent(new Event('change'));
+if (crcCheckbox && crcCheckbox.checked) {
+  toggleHidden(relativeAgeGroup, false);
 }
 
 // Fetch selected conditions as an array
@@ -399,12 +406,9 @@ function displayRecommendations(recs) {
   const resultsDiv = document.getElementById('results');
   resultsDiv.innerHTML = '';
   const heading = document.createElement('h2');
-  if (recs.length === 0) {
-    heading.textContent = 'No specific USPSTF recommendations based on the information provided.';
-    resultsDiv.appendChild(heading);
-    return;
-  }
-  heading.textContent = 'Recommended screenings:';
+  heading.textContent = recs.length
+    ? `Your suggested screenings (${recs.length})`
+    : 'No specific USPSTF recommendations based on the information provided.';
   resultsDiv.appendChild(heading);
 
   recs.forEach(rec => {
@@ -433,28 +437,42 @@ function displayRecommendations(recs) {
       'Tobacco Use': 'fa-smoking',
       'Diabetes Foot Exam': 'fa-shoe-prints',
       'Diabetes Eye Exam': 'fa-eye',
-      'High Blood Pressure (Hypertension)': 'fa-heart',
       'AAA': 'fa-heartbeat'
     };
     const iconClass = iconMap[rec.name] || 'fa-stethoscope';
     const iconElem = document.createElement('i');
     iconElem.className = `fa-solid ${iconClass} rec-icon`;
-    // Compose the title text with grade information. If grade is empty, omit parentheses.
     const gradeText = rec.grade ? ` (Grade ${rec.grade})` : '';
     title.appendChild(iconElem);
     title.appendChild(document.createTextNode(` ${rec.name}${gradeText}`));
     div.appendChild(title);
+
     const test = document.createElement('p');
     test.innerHTML = `<strong>Test:</strong> ${rec.test}`;
     div.appendChild(test);
+
     if (rec.interval) {
       const interval = document.createElement('p');
       interval.innerHTML = `<strong>Interval:</strong> ${rec.interval}`;
       div.appendChild(interval);
     }
+
     const notes = document.createElement('p');
     notes.innerHTML = `<strong>Notes:</strong> ${rec.notes}`;
     div.appendChild(notes);
     resultsDiv.appendChild(div);
   });
+
+  const locationValue = document.getElementById('location')?.value.trim();
+  const query = locationValue ? `PEP near ${locationValue}` : 'PEP near me';
+  const pepUrl = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+
+  const pepCard = document.createElement('div');
+  pepCard.className = 'pep-link-card';
+  pepCard.innerHTML = `
+    <h3><i class="fa-solid fa-location-dot"></i> Need PEP quickly?</h3>
+    <p>Use this Google search link to find urgent care, sexual health clinics, or pharmacies offering HIV post-exposure prophylaxis near you.</p>
+    <a href="${pepUrl}" target="_blank" rel="noopener noreferrer">${pepUrl}</a>
+  `;
+  resultsDiv.appendChild(pepCard);
 }

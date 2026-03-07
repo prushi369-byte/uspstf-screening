@@ -1,164 +1,176 @@
-/* Basic styling for the USPSTF screening tool */
+:root {
+  --bg: #f3f7ff;
+  --card: #ffffff;
+  --ink: #1a2540;
+  --muted: #5d6b8a;
+  --primary: #2b6cf6;
+  --primary-2: #1fb2ff;
+  --success: #1f9d6a;
+  --line: #dfe7fb;
+}
+
+* { box-sizing: border-box; }
+
 body {
-  font-family: 'Arial', sans-serif;
   margin: 0;
-  padding: 0;
-  /* Soft gradient background evocative of healthcare (light blue to white) */
-  /* Vibrant gradient reminiscent of health and vitality */
-  background: linear-gradient(135deg, #e0f7fa 0%, #f1f8e9 100%);
-  color: #333;
+  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 10% 10%, #d9e8ff 0%, transparent 35%),
+    radial-gradient(circle at 85% 20%, #ddf7ff 0%, transparent 30%),
+    var(--bg);
+}
+
+.page-shell {
+  width: min(1020px, 92vw);
+  margin: 2.5rem auto 3rem;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+
+.eyebrow {
+  font-size: .8rem;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--primary);
+  font-weight: 700;
+  margin-bottom: .35rem;
+}
+
+h1 { margin: 0; font-size: clamp(1.7rem, 2vw, 2.2rem); }
+.hero-copy { color: var(--muted); margin: .7rem auto 1rem; max-width: 640px; }
+
+.hero-chips { display: flex; justify-content: center; gap: .6rem; flex-wrap: wrap; }
+.hero-chips span {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: .45rem .8rem;
+  color: #3b4a6b;
+  font-size: .85rem;
 }
 
 .container {
-  max-width: 850px;
-  margin: 30px auto;
-  padding: 25px;
-  background-color: #ffffff;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  border-radius: 8px;
-  transition: transform 0.2s ease;
-  /* Fade the container in on page load */
-  animation: fadeUp 0.6s ease both;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 1.25rem;
+  box-shadow: 0 14px 32px rgba(34, 66, 136, 0.12);
 }
 
-/* Add a subtle lift on hover for the container */
-.container:hover {
-  transform: translateY(-2px);
+.section-heading h2 { margin: 0; }
+.section-heading p { margin: .35rem 0 1rem; color: var(--muted); }
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: .9rem;
 }
 
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
+.form-group { margin: 0 0 .35rem; }
+label { display: block; font-weight: 600; margin-bottom: .4rem; }
 
-h1 {
-  text-align: center;
-  margin-bottom: 10px;
-  color: #1a73e8;
-}
-
-p {
-  font-size: 0.95rem;
-  line-height: 1.5;
-  margin-bottom: 20px;
-}
-
-.form-group {
-  margin-bottom: 15px;
-}
-
-label {
-  display: block;
-  margin-bottom: 5px;
-  font-weight: bold;
-}
-
-input[type="number"], select {
+input, select {
   width: 100%;
-  padding: 8px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  box-sizing: border-box;
+  border: 1px solid #c9d6f6;
+  border-radius: 11px;
+  padding: .68rem .75rem;
+  background: #fff;
+  transition: all .2s ease;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(43, 108, 246, .15);
+}
+
+fieldset {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  margin: 1rem 0;
+  padding: .9rem;
+}
+
+legend { font-weight: 700; color: #30446f; padding: 0 .35rem; }
+
+.checkbox-group {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: .35rem .8rem;
 }
 
 .checkbox-group label {
-  display: block;
-  margin-bottom: 4px;
-  font-weight: normal;
+  font-weight: 500;
+  font-size: .95rem;
+  display: flex;
+  align-items: start;
+  gap: .5rem;
 }
 
+.actions { margin-top: .8rem; }
 button {
-  background-color: #28a745;
+  border: 0;
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
   color: #fff;
-  border: none;
-  padding: 12px 18px;
-  border-radius: 5px;
+  font-weight: 700;
+  border-radius: 12px;
+  padding: .8rem 1.15rem;
   cursor: pointer;
-  font-size: 1rem;
-  transition: background-color 0.2s ease;
+  transition: transform .2s ease, box-shadow .2s ease;
 }
 
-button:hover {
-  background-color: #1e7e34;
-}
+button:hover { transform: translateY(-1px); box-shadow: 0 10px 20px rgba(45, 112, 245, .28); }
 
 .results {
-  margin-top: 30px;
-  padding: 10px;
-  border-top: 1px solid #e5e5e5;
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
 }
 
-.results h2 {
-  margin-bottom: 10px;
-}
-
-/* Recommendations use a pale green background and subtle fade/slide animation */
 .recommendation {
-  margin-bottom: 18px;
-  padding: 12px 14px;
-  /* Use soft green background for cards and a brighter accent border */
-  background-color: #e8f5e9;
-  border-left: 4px solid #43a047;
-  border-radius: 4px;
-  animation: slideFadeIn 0.5s ease forwards;
-  opacity: 0;
-  transform: translateY(10px);
+  background: linear-gradient(180deg, #f8fbff, #eef4ff);
+  border: 1px solid #d7e4ff;
+  border-left: 4px solid var(--success);
+  border-radius: 12px;
+  padding: .8rem .9rem;
+  margin-bottom: .7rem;
 }
 
-@keyframes slideFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.recommendation h3 { margin: 0 0 .35rem; }
+.recommendation p { margin: .2rem 0; color: #33486f; }
+.rec-icon { color: var(--success); margin-right: .4rem; }
+
+.pep-link-card {
+  margin-top: 1rem;
+  padding: .9rem;
+  border-radius: 12px;
+  border: 1px dashed #c6d5ff;
+  background: #f4f8ff;
 }
 
-.recommendation h3 {
-  margin: 0 0 5px 0;
+.pep-link-card a {
+  color: #0d56e2;
+  font-weight: 700;
+  word-break: break-all;
 }
 
-.recommendation p {
-  margin: 2px 0;
-  font-size: 0.9rem;
+.guidance-box {
+  margin-top: 1rem;
+  background: #fbfdff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: .8rem 1rem;
 }
 
-/* Style for Font Awesome icons within recommendation titles */
-.rec-icon {
-  margin-right: 6px;
-  color: #2e7d32;
-  /* Slight grow animation when cards appear */
-  animation: popIn 0.5s ease forwards;
-  transform: scale(0.8);
-}
+.guidance-box summary { cursor: pointer; font-weight: 700; color: #274785; }
+.guidance-box li { margin: .35rem 0; color: #415884; }
 
-@keyframes popIn {
-  from {
-    transform: scale(0.8);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
-}
+[hidden] { display: none !important; }
 
-/* Styling for the expandable guidelines section */
-details summary {
-  font-weight: bold;
-  cursor: pointer;
-  color: #1a73e8;
-  margin-top: 10px;
-}
-
-details[open] summary {
-  color: #28a745;
+@media (max-width: 640px) {
+  .container { padding: 1rem; border-radius: 14px; }
 }
