@@ -174,3 +174,71 @@ button:hover { transform: translateY(-1px); box-shadow: 0 10px 20px rgba(45, 112
 @media (max-width: 640px) {
   .container { padding: 1rem; border-radius: 14px; }
 }
+
+.inhaler-support {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fbfdff, #f2f7ff);
+}
+
+.inhaler-support h2 {
+  margin-top: 0;
+  margin-bottom: .45rem;
+  color: #24427b;
+}
+
+.inhaler-intro {
+  margin: 0 0 .75rem;
+  color: #3d527a;
+}
+
+.inhaler-technique {
+  margin: 0 0 .95rem;
+  padding-left: 1.15rem;
+  color: #2d4269;
+}
+
+.inhaler-technique li { margin: .4rem 0; }
+
+.rx-links {
+  background: #eef4ff;
+  border: 1px dashed #bfd0fb;
+  border-radius: 12px;
+  padding: .85rem;
+}
+
+.rx-links h3 {
+  margin: 0 0 .45rem;
+  color: #1f3c71;
+}
+
+.rx-links ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.rx-links li { margin: .35rem 0; }
+
+.rx-links a {
+  color: #0d56e2;
+  font-weight: 700;
+}
+
+.inhaler-figure {
+  margin: 1rem 0 0;
+}
+
+.inhaler-figure img {
+  width: min(100%, 420px);
+  border-radius: 12px;
+  border: 1px solid #c9d7f8;
+  display: block;
+}
+
+.inhaler-figure figcaption {
+  margin-top: .4rem;
+  color: #4b6088;
+  font-size: .92rem;
+}
